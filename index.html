@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#fff6e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mission Dessin">
+<link rel="manifest" href="manifest.json">
+<title>Mission Dessin</title>
+<style>
+:root{--ink:#293b36;--muted:#708078;--cream:#fff8ed;--paper:#fff;--green:#4b9b75;--coral:#ff806d;--yellow:#ffd66b;--line:#e9e4d9}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif}
+button{font:inherit;border:0;cursor:pointer;touch-action:manipulation}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px clamp(14px,3vw,30px);background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:clamp(18px,2.4vw,25px)}.mascot{font-size:35px;background:#fff0d6;border-radius:16px;padding:4px 9px}
+.sub{font-size:12px;color:var(--muted);font-weight:600}.topbtn{background:#eef6ee;border-radius:14px;padding:10px 14px;color:var(--ink);font-weight:800}
+main{max-width:1250px;margin:auto;padding:20px clamp(12px,3vw,28px) 34px}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}.hero h1{font-size:clamp(24px,4vw,36px);margin:0 0 4px}.hero p{margin:0;color:var(--muted)}
+.tabs{display:flex;gap:8px;overflow:auto;padding-bottom:12px;margin-bottom:14px}.tab{white-space:nowrap;background:#fff;border:2px solid transparent;border-radius:16px;padding:11px 15px;font-weight:800;color:#52635b}.tab.active{background:#e8f4e9;border-color:#86bd91;color:#286846}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.work{background:#fff;border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:0 8px 24px #51442a0b}
+.canvas-wrap{position:relative;background:#fff;border:2px dashed #e6e1d6;border-radius:18px;overflow:hidden;touch-action:none}
+canvas{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:crosshair}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.tool{background:#f4f5f0;padding:10px 13px;border-radius:13px;font-weight:800;color:#43554b}.tool.active{background:#dff0e2;outline:2px solid #78b98a}
+.colors{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.swatch{width:30px;height:30px;border-radius:50%;border:3px solid white;box-shadow:0 0 0 1px #cfcfcf}.swatch.active{box-shadow:0 0 0 3px #34483e}
+input[type=range]{width:115px;accent-color:var(--green)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.primary{background:var(--green);color:white;padding:12px 16px;border-radius:14px;font-weight:900}.secondary{background:#f1f3ed;color:var(--ink);padding:12px 14px;border-radius:14px;font-weight:800}.coral{background:#fff0ed;color:#b34e40}
+.side{background:#fff;border:1px solid var(--line);border-radius:22px;padding:16px}.side h3{margin:0 0 10px}.side p{color:var(--muted);font-size:14px;line-height:1.45}.hint{background:#fff5d9;border-radius:16px;padding:12px;margin:12px 0;font-weight:700;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;text-align:left;color:var(--ink);box-shadow:0 4px 14px #51442a08}.card .preview{height:105px;background:#f8f6ef;border-radius:12px;display:grid;place-items:center;font-size:48px}.card strong{display:block;margin:8px 2px 2px}.card small{color:var(--muted)}
+.hidden{display:none!important}.section-title{font-size:22px;margin:8px 0 14px}.empty{padding:35px;text-align:center;background:#fff;border:1px dashed #d9d4c8;border-radius:20px;color:var(--muted)}
+.modal{position:fixed;inset:0;background:#1e2b2699;display:grid;place-items:center;padding:18px;z-index:10}.modalbox{background:#fff;border-radius:22px;padding:22px;max-width:480px;width:100%}.modalbox h2{margin-top:0}.modalbox button{margin:6px 6px 0 0}
+footer{text-align:center;color:#88938c;font-size:12px;padding:10px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.side{order:2}.hero{align-items:flex-start}.topbtn{font-size:12px}.work{padding:9px}.toolbar{gap:6px}.tool{padding:9px 10px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span class="mascot">🦊</span><div>Mission Dessin<div class="sub">La forêt des petits artistes</div></div></div><button class="topbtn" id="galleryTop">🖼️ Ma galerie</button></header>
+<main>
+<section class="hero"><div><h1>À toi de créer ! 🎨</h1><p>Imagine, dessine et amuse-toi dans la forêt.</p></div><div style="font-size:clamp(32px,5vw,54px)">🌳 🐿️ 🌼</div></section>
+<nav class="tabs">
+<button class="tab active" data-page="studio">✏️ Dessin libre</button>
+<button class="tab" data-page="color">🖍️ Coloriages</button>
+<button class="tab" data-page="learn">🐾 J'apprends</button>
+<button class="tab" data-page="challenge">⭐ Défis</button>
+<button class="tab" data-page="gallery">🖼️ Galerie</button>
+</nav>
+<section id="studioPage">
+<div class="layout">
+<div class="work">
+<div class="toolbar" aria-label="Outils">
+<button class="tool active" data-tool="pen">✏️ Crayon</button><button class="tool" data-tool="marker">🖊️ Feutre</button><button class="tool" data-tool="brush">🖌️ Pinceau</button><button class="tool" data-tool="eraser">🧽 Gomme</button>
+<span style="font-weight:800;font-size:13px">Taille</span><input id="size" type="range" min="2" max="30" value="6">
+</div>
+<div class="toolbar colors" id="colors"></div>
+<div class="canvas-wrap"><canvas id="canvas" width="1200" height="900" aria-label="Zone de dessin"></canvas></div>
+<div class="actions"><button class="secondary" id="undo">↶ Annuler</button><button class="secondary" id="redo">↷ Rétablir</button><button class="secondary" id="clear">🧹 Effacer</button><button class="primary" id="save">💾 Enregistrer</button><button class="secondary" id="png">⬇️ Image</button><button class="secondary" id="pdf">📄 PDF</button></div>
+</div>
+<aside class="side"><h3>🦊 Le conseil de Foxy</h3><div class="hint" id="hint">Choisis une couleur et laisse parler ton imagination !</div><p>Tu peux changer de crayon, essayer de nouvelles couleurs et enregistrer ton chef-d'œuvre dans ta galerie.</p><button class="secondary" id="newPage">Nouvelle feuille</button></aside>
+</div></section>
+<section id="colorPage" class="hidden"><h2 class="section-title">Choisis ton coloriage 🖍️</h2><p style="color:var(--muted)">Choisis un dessin, puis colorie-le avec les outils. Tu peux aussi dessiner par-dessus.</p><div class="cards" id="colorCards"></div></section>
+<section id="learnPage" class="hidden"><h2 class="section-title">Apprenons à dessiner ensemble 🐾</h2><div class="cards" id="learnCards"></div><div class="hint" id="lessonHint">Choisis un modèle pour commencer.</div><div class="actions"><button class="secondary" id="prevStep">← Étape précédente</button><button class="primary" id="nextStep">Étape suivante →</button></div></section>
+<section id="challengePage" class="hidden"><div class="work"><h2 class="section-title">Le défi du jour ⭐</h2><div class="hint" id="challengeText">Dessine un animal qui vit dans la forêt !</div><p>Tu as carte blanche : ajoute des couleurs, un décor et plein de détails.</p><button class="primary" id="newChallenge">🎲 Nouveau défi</button><button class="secondary" id="startChallenge">Commencer à dessiner</button></div></section>
+<section id="galleryPage" class="hidden"><h2 class="section-title">Ma galerie 🖼️</h2><p style="color:var(--muted)">Tes créations sont gardées sur cet appareil.</p><div class="cards" id="galleryCards"></div><div class="empty hidden" id="emptyGallery">Ta galerie est encore vide. À toi de créer ton premier dessin ! 🦊</div></section>
+</main>
+<footer>Mission Dessin · Créé pour les petits artistes ❤️</footer>
+<div class="modal hidden" id="nameModal"><div class="modalbox"><h2>Bravo, artiste ! 🎉</h2><p>Comment s'appelle ton dessin ?</p><input id="artName" maxlength="40" placeholder="Mon super dessin" style="width:100%;padding:13px;border:1px solid #ddd;border-radius:12px;font:inherit"><div class="actions"><button class="primary" id="confirmSave">Enregistrer</button><button class="secondary" id="cancelSave">Annuler</button></div></div></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const canvas=$('#canvas'),ctx=canvas.getContext('2d',{willReadFrequently:true});
+const palette=['#202b33','#ffffff','#e84b4b','#ff914d','#ffd447','#69b96c','#36b7a5','#4b8de8','#8465c9','#ef83b5','#9a6849','#aab4b1'];
+let color='#202b33',tool='pen',drawing=false,last=null,undoStack=[],redoStack=[],page='studio',pendingImage=null,lesson=null,step=0;
+function blank(){ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height)}
+blank();undoStack=[canvas.toDataURL()];
+function snapshot(){undoStack.push(canvas.toDataURL());if(undoStack.length>35)undoStack.shift();redoStack=[]}
+function restore(url){let im=new Image();im.onload=()=>{ctx.clearRect(0,0,1200,900);ctx.drawImage(im,0,0);};im.src=url}
+function setTool(t){tool=t;$$('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t))}
+$$('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+palette.forEach(c=>{let b=document.createElement('button');b.className='swatch'+(c===color?' active':'');b.style.background=c;b.title=c;b.onclick=()=>{color=c;$$('.swatch').forEach(x=>x.classList.toggle('active',x===b));if(tool==='eraser')setTool('pen')};$('#colors').append(b)});
+function point(e){let r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{drawing=true;canvas.setPointerCapture(e.pointerId);last=point(e);snapshot();ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=tool==='eraser'?'#fff':color;ctx.lineWidth=Number($('#size').value)*(tool==='marker'?2.4:tool==='brush'?3.2:1);ctx.globalAlpha=tool==='marker'?.48:1;ctx.lineTo(last.x+.1,last.y+.1);ctx.stroke();ctx.globalAlpha=1});
+canvas.addEventListener('pointermove',e=>{if(!drawing)return;let p=point(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle=tool==='eraser'?'#fff':color;ctx.lineWidth=Number($('#size').value)*(tool==='marker'?2.4:tool==='brush'?3.2:1);ctx.globalAlpha=tool==='marker'?.48:1;ctx.stroke();ctx.globalAlpha=1;last=p});
+function stop(){drawing=false;last=null}canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+$('#undo').onclick=()=>{if(undoStack.length>1){redoStack.push(canvas.toDataURL());restore(undoStack.pop())}};$('#redo').onclick=()=>{if(redoStack.length){undoStack.push(canvas.toDataURL());restore(redoStack.pop())}};
+$('#clear').onclick=()=>{if(confirm('Effacer toute la feuille ?')){snapshot();blank()}};
+$('#newPage').onclick=()=>{if(confirm('Commencer une nouvelle feuille ?')){blank();undoStack=[canvas.toDataURL()];redoStack=[]}};
+function data(){return canvas.toDataURL('image/png')}
+function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
+$('#png').onclick=()=>download(data(),'mon-dessin.png');
+$('#pdf').onclick=()=>{let w=window.open('','_blank');if(!w){alert('Autorise les fenêtres pop-up pour créer le PDF.');return}w.document.write('<html><head><title>Mon dessin</title></head><body style="margin:0;text-align:center"><img style="width:100%;height:auto" src="'+data()+'"><script>window.onload=()=>window.print()<\/script></body></html>');w.document.close()};
+$('#save').onclick=()=>{$('#artName').value='Mon dessin';$('#nameModal').classList.remove('hidden')};
+$('#cancelSave').onclick=()=>$('#nameModal').classList.add('hidden');
+$('#confirmSave').onclick=()=>{let arr=JSON.parse(localStorage.getItem('missionDessin')||'[]');arr.unshift({id:Date.now(),name:$('#artName').value.trim()||'Mon dessin',image:data(),date:new Date().toLocaleDateString('fr-FR')});try{localStorage.setItem('missionDessin',JSON.stringify(arr.slice(0,60)));$('#nameModal').classList.add('hidden');renderGallery();alert('Ton dessin est dans ta galerie !')}catch(e){alert('La mémoire de cet appareil est pleine. Exporte quelques dessins puis supprime-en dans la galerie.')}};
+function switchPage(p){page=p;$$('.tab').forEach(b=>b.classList.toggle('active',b.dataset.page===p));['studio','color','learn','challenge','gallery'].forEach(x=>$('#'+x+'Page').classList.toggle('hidden',x!==p));if(p==='gallery')renderGallery()}
+$$('.tab').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));$('#galleryTop').onclick=()=>switchPage('gallery');
+const drawings=[
+['Renard','🦊','<circle cx="600" cy="480" r="180" fill="white" stroke="#333" stroke-width="12"/><path d="M470 360 L420 180 L560 300 M730 360 L780 180 L640 300" fill="white" stroke="#333" stroke-width="12"/><circle cx="530" cy="460" r="18"/><circle cx="670" cy="460" r="18"/><path d="M575 530 Q600 555 625 530" fill="none" stroke="#333" stroke-width="10"/><path d="M500 580 Q600 650 700 580" fill="none" stroke="#333" stroke-width="8"/>'],
+['Papillon','🦋','<path d="M590 430 C350 120 180 400 450 600 C250 800 520 820 600 560 C680 820 950 800 750 600 C1020 400 850 120 610 430Z" fill="white" stroke="#333" stroke-width="12"/><path d="M600 400 L600 650" stroke="#333" stroke-width="18"/><path d="M590 410 Q500 260 450 300 M610 410 Q700 260 750 300" fill="none" stroke="#333" stroke-width="9"/>'],
+['Poisson','🐠','<path d="M260 450 Q500 180 800 450 Q500 720 260 450Z" fill="white" stroke="#333" stroke-width="12"/><path d="M800 450 L1030 280 L1030 620Z" fill="white" stroke="#333" stroke-width="12"/><circle cx="420" cy="410" r="22"/><path d="M500 500 Q580 550 650 500" fill="none" stroke="#333" stroke-width="10"/>'],
+['Fleur','🌼','<circle cx="600" cy="430" r="75" fill="white" stroke="#333" stroke-width="10"/><g fill="white" stroke="#333" stroke-width="10"><ellipse cx="600" cy="280" rx="65" ry="105"/><ellipse cx="600" cy="580" rx="65" ry="105"/><ellipse cx="450" cy="430" rx="105" ry="65"/><ellipse cx="750" cy="430" rx="105" ry="65"/><ellipse cx="495" cy="325" rx="65" ry="100" transform="rotate(-45 495 325)"/><ellipse cx="705" cy="325" rx="65" ry="100" transform="rotate(45 705 325)"/></g><path d="M600 510 L600 850 M600 700 Q450 600 400 700 Q500 820 600 750" fill="none" stroke="#333" stroke-width="14"/>'],
+['Tortue','🐢','<ellipse cx="580" cy="500" rx="250" ry="170" fill="white" stroke="#333" stroke-width="12"/><circle cx="870" cy="480" r="90" fill="white" stroke="#333" stroke-width="12"/><circle cx="900" cy="455" r="12"/><path d="M390 390 L300 300 L450 340 M390 610 L300 700 L450 650 M700 370 L760 280 L800 390 M700 630 L760 720 L800 610" fill="white" stroke="#333" stroke-width="12"/><path d="M450 400 L580 330 L710 400 L710 560 L580 650 L450 560Z" fill="none" stroke="#333" stroke-width="9"/>'],
+['Escargot','🐌','<path d="M250 650 Q400 540 620 630 L950 630 Q1030 650 980 720 L300 720 Q180 710 250 650Z" fill="white" stroke="#333" stroke-width="12"/><circle cx="570" cy="480" r="170" fill="white" stroke="#333" stroke-width="12"/><path d="M570 360 C420 360 420 600 570 600 C700 600 700 410 570 410 C500 410 500 520 570 520" fill="none" stroke="#333" stroke-width="12"/><path d="M850 630 L870 450 M940 630 L950 460" stroke="#333" stroke-width="12"/><circle cx="870" cy="440" r="18"/><circle cx="950" cy="450" r="18"/>']
+];
+function drawTemplate(i){blank();let s=drawings[i][2];let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">'+s+'</svg>';let im=new Image();im.onload=()=>{ctx.drawImage(im,0,0);undoStack=[canvas.toDataURL()];redoStack=[];switchPage('studio')};im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+function makeCards(id,items,fn){$(id).innerHTML='';items.forEach((it,i)=>{let b=document.createElement('button');b.className='card';b.innerHTML='<div class="preview">'+it[1]+'</div><strong>'+it[0]+'</strong><small>À toi de jouer !</small>';b.onclick=()=>fn(i);$(id).append(b)})}
+makeCards('#colorCards',drawings,(i)=>drawTemplate(i));
+const lessons=[['Un chat','🐱',['Dessine un grand cercle pour la tête.','Ajoute deux oreilles pointues.','Dessine les yeux, le nez et les moustaches.','Colorie ton chat et invente son décor !']],['Un papillon','🦋',['Dessine un petit corps au milieu.','Ajoute deux grandes ailes en haut.','Dessine deux petites ailes en bas.','Ajoute des motifs et de jolies couleurs !']],['Une fleur','🌼',['Dessine un petit rond au centre.','Ajoute des pétales tout autour.','Dessine une tige et deux feuilles.','Colorie ta fleur et ajoute un jardin !']],['Un poisson','🐠',['Dessine un grand ovale.','Ajoute une queue en triangle.','Dessine un œil et des nageoires.','Ajoute des écailles et un océan !']]];
+makeCards('#learnCards',lessons,(i)=>{lesson=lessons[i];step=0;showStep();switchPage('learn')});
+function showStep(){$('#lessonHint').textContent=lesson?lesson[1]+' '+lesson[0]+' — Étape '+(step+1)+'/'+lesson[2].length+' : '+lesson[2][step]:'Choisis un modèle pour commencer.'}
+$('#nextStep').onclick=()=>{if(!lesson)return;step=(step+1)%lesson[2].length;showStep()};$('#prevStep').onclick=()=>{if(!lesson)return;step=(step-1+lesson[2].length)%lesson[2].length;showStep()};
+const challenges=['Dessine un animal qui vit dans la forêt !','Imagine une fleur qui n’existe nulle part ailleurs.','Dessine un papillon aux ailes extraordinaires.','Crée une maison pour un petit hérisson.','Dessine un paysage au printemps.','Invente un animal fantastique de la forêt.','Dessine une mare avec ses habitants.'];
+$('#newChallenge').onclick=()=>$('#challengeText').textContent=challenges[Math.floor(Math.random()*challenges.length)];
+$('#startChallenge').onclick=()=>{blank();undoStack=[canvas.toDataURL()];switchPage('studio');$('#hint').textContent='Défi : '+$('#challengeText').textContent};
+function renderGallery(){let arr=JSON.parse(localStorage.getItem('missionDessin')||'[]');$('#galleryCards').innerHTML='';$('#emptyGallery').classList.toggle('hidden',arr.length>0);arr.forEach(a=>{let b=document.createElement('div');b.className='card';let im=document.createElement('img');im.src=a.image;im.style.width='100%';im.style.aspectRatio='4/3';im.style.objectFit='contain';im.style.background='#f8f6ef';im.style.borderRadius='12px';let title=document.createElement('strong');title.textContent=a.name;let small=document.createElement('small');small.textContent=a.date;let row=document.createElement('div');row.className='actions';let open=document.createElement('button');open.className='secondary';open.textContent='Ouvrir';open.onclick=()=>{restore(a.image);undoStack=[a.image];switchPage('studio')};let exp=document.createElement('button');exp.className='secondary';exp.textContent='Image';exp.onclick=()=>download(a.image,'mission-dessin.png');let del=document.createElement('button');del.className='secondary coral';del.textContent='Supprimer';del.onclick=()=>{if(confirm('Supprimer ce dessin ?')){let x=JSON.parse(localStorage.getItem('missionDessin')||'[]').filter(v=>v.id!==a.id);localStorage.setItem('missionDessin',JSON.stringify(x));renderGallery()}};row.append(open,exp,del);b.append(im,title,small,row);$('#galleryCards').append(b)})}
+renderGallery();showStep();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
