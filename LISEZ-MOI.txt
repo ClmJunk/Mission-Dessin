@@ -1,0 +1,28 @@
+MISSION DESSIN V4
+=================
+Application web gratuite, sans compte ni serveur. Tranche visée : 4/5 ans.
+
+METTRE EN LIGNE (GitHub Pages)
+1. Décompresser l'archive mission-dessin-v4.zip.
+2. Remplacer les fichiers de la V3 par le CONTENU du dossier mission-dessin-v4, à la racine du dépôt.
+3. Settings > Pages : Deploy from a branch, branche main, dossier /(root).
+4. Ouvrir l'adresse sur l'iPad ou l'iPhone, puis Partager > Sur l'écran d'accueil.
+Si la V3 était déjà installée, son ancienne version peut s'afficher une dernière fois : fermer puis rouvrir.
+L'application doit être ouverte depuis une adresse web. Un double-clic sur index.html ne suffit pas pour le mode hors ligne.
+
+CONTENU
+- Profils enregistrés sur l'appareil : animal, prénom, âge.
+- Dessin libre, 10 coloriages et coloriage d'une photo, 8 leçons en 4 étapes, 6 dessins à compléter, défi du jour.
+- Sauvegarde automatique : rien à enregistrer.
+- Espace parents (cadenas de l'écran « Qui dessine ? ») : profils, images, impression ou PDF, suppression, voix et sons.
+
+DIFFÉRENCES SELON L'ÂGE
+- 4 ans : 8 couleurs, 6 outils, pointillés affichés dans les leçons.
+- 5 ans et plus : 12 couleurs, pinceau, paillettes, miroir, leçons sans pointillés au départ.
+
+DONNÉES
+Tout reste sur l'appareil (IndexedDB). Aucune donnée n'est envoyée. Effacer les données du site efface aussi les dessins.
+À la création du premier profil, les dessins de la V3 sont copiés dans ce profil s'ils sont à la même adresse web.
+
+FICHIERS
+index.html, style.css (apparence), data.js (dessins, leçons, textes), app.js (fonctionnement), sw.js (hors ligne), manifest.json, icônes.
